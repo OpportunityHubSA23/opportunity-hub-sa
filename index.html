@@ -15,14 +15,7 @@ const supabaseUrl = 'https://' + 'zlbcudlaxkmrirvmilbd' + '.supabase.co';
 const supabaseKey = 'sb_publishable_2QiE3oWhKj2_TOQSEQtcRw_wcJ8i-Eu';
 const db = window.supabase.createClient(supabaseUrl, supabaseKey);
 
-const seed=[
-{id:'s1',title:'Retail Sales Assistant',company:'Example Retail Group',category:'Jobs',location:'Cape Town, Western Cape',type:'Full-time',pay:'R6,500–R8,000 / month',desc:'Assist customers, maintain displays and support daily store operations. Customer service experience is helpful.',email:'',verified:false,demo:true},
-{id:'s2',title:'Junior Social Media Assistant',company:'Example Creative Studio',category:'Jobs',location:'Remote · South Africa',type:'Part-time',pay:'R4,000–R6,000 / month',desc:'Help plan social posts, reply to community messages and prepare simple content reports.',email:'',verified:false,demo:true},
-{id:'s3',title:'Warehouse General Worker',company:'Example Logistics',category:'Jobs',location:'Durban, KwaZulu-Natal',type:'Full-time',pay:'R5,800–R7,200 / month',desc:'Support receiving, packing and stock control. Physical work and reliability are important.',email:'',verified:false,demo:true},
-{id:'s4',title:'Free Digital Skills Learning',company:'Example Skills Network',category:'Training',location:'Online · South Africa',type:'Training',pay:'Free learning',desc:'Explore beginner-friendly digital skills, online work basics and practical learning resources.',email:'',verified:false,demo:true},
-{id:'s5',title:'Small Business Support Programme',company:'Example Enterprise Desk',category:'Business',location:'South Africa',type:'Business support',pay:'Support information',desc:'Learn about business planning, record keeping and how to prepare for funding applications.',email:'',verified:false,demo:true},
-{id:'s6',title:'Entry-level Customer Support',company:'Example Service Team',category:'Jobs',location:'Johannesburg, Gauteng',type:'Full-time',pay:'R7,000–R9,000 / month',desc:'Assist customers by phone and email. Clear communication and basic computer skills are useful.',email:'',verified:false,demo:true}
-];
+const seed=[];
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('ohsa_'+k))??f}catch{return f}};
 let listings=[...seed],saved=read('saved',[]),apps=read('apps',[]),profile=read('profile',{name:'',email:'',city:'',about:''}),tab='home',filter='All',query='';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
